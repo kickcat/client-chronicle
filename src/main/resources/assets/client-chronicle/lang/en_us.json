@@ -1,0 +1,5 @@
+{
+  "key.clientchronicle.config": "Client Chronicle: settings",
+  "key.clientchronicle.mark": "Client Chronicle: put a marker in the log",
+  "key.clientchronicle.toggle": "Client Chronicle: pause / resume"
+}

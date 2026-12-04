@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "client-chronicle",
+  "version": "${version}",
+  "name": "Client Chronicle",
+  "description": "Records everything the client sees and does (packets in and out, GUI, chat, entities, blocks, particles, sounds, your keys and state, world blocks) as readable JSON Lines, with a FORMAT.md that explains it, so the session can be studied later (for example by Claude Code). Every category can be switched on or off.",
+  "authors": ["Client Chronicle contributors"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["clientchronicle.Chronicle"],
+    "modmenu": ["clientchronicle.ModMenuIntegration"]
+  },
+  "mixins": ["client-chronicle.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": ">=26.2 <26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}

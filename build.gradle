@@ -1,0 +1,57 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
+}
+
+version = project.mod_version
+
+base {
+    archivesName = 'client-chronicle'
+}
+
+repositories {
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // Optional: the settings button in Mod Menu. Not bundled; the mod runs without it.
+    compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+}
+
+loom {
+    runs {
+        client {
+            vmArgs '-Xmx1000m', '-Xss2m'
+            programArgs '--width', '854', '--height', '480', '--username', 'Tester'
+        }
+    }
+}
+
+// Writes how runClient would start the game, so a test client can be launched without Gradle in memory.
+tasks.register('printClientLaunch') {
+    dependsOn 'configureClientLaunch', 'classes'
+    doLast {
+        def t = tasks.named('runClient').get()
+        def out = file("$buildDir/client-launch.txt")
+        out.text = "MAIN=" + t.mainClass.get() + "\nCP=" + t.classpath.asPath + "\nJVM=" + t.allJvmArgs.join('\u0001') + "\nARGS=" + t.args.join('\u0001') + "\nDIR=" + t.workingDir + "\n"
+        println "written $out"
+    }
+}
