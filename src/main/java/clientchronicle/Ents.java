@@ -17,7 +17,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Every entity seen this session, by network id, so log lines can say "zombie 'Itarim Guard'"
+ * Every entity seen this session, by network id, so log lines can say "zombie 'Gate Guard'"
  * instead of a bare number. Filled from spawn packets (network thread) and from the level (game
  * thread, which knows names, display text and health).
  */
